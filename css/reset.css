@@ -1,0 +1,75 @@
+/* 最小リセット（15項目）。全体を reset レイヤーに入れ、自分のCSSが必ず勝つようにする */
+@layer reset {
+  /* 1. 幅と高さに padding と border を含める */
+  *, *::before, *::after { box-sizing: border-box; }
+
+  /* 2. スマホを横向きにしたときの文字の自動拡大を止める／タブ幅を4に */
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    tab-size: 4;
+  }
+
+  /* 3. height: auto などキーワードへのアニメーションを有効にする（動きを減らす設定の人は除く） */
+  @media (prefers-reduced-motion: no-preference) {
+    html { interpolate-size: allow-keywords; }
+  }
+
+  /* 4. body の余白 8px を消し、画面の高さいっぱいに。行間を読みやすく */
+  body {
+    margin: 0;
+    min-height: 100svh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 5. 見出し・段落などの上下の余白を消す（文字の大きさは残す） */
+  :where(h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd) { margin: 0; }
+
+  /* 6. 見出しの行の長さをそろえる */
+  :where(h1, h2, h3, h4, h5, h6) { text-wrap: balance; }
+
+  /* 7. 長い英単語や URL がはみ出さないよう折り返す */
+  :where(p, li, dd, h1, h2, h3, h4, h5, h6) { overflow-wrap: break-word; }
+
+  /* 8. 段落の最後の行に1語だけ残るのを避ける */
+  :where(p) { text-wrap: pretty; }
+
+  /* 9. role="list" を付けたリストだけ、記号と字下げを消す */
+  :where(ul[role="list"], ol[role="list"]) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* 10. 画像・動画をブロックにして、親の幅を超えないようにする */
+  :where(img, picture, video, canvas, svg) {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* 11. width・height 属性つきの画像が縦に伸びないようにする */
+  :where(img, video) { height: auto; }
+
+  /* 12. フォーム部品の文字を周りと同じフォント・色にする */
+  :where(input, button, textarea, select) {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* 13. textarea の大きさ変更を縦だけにする */
+  :where(textarea) { resize: vertical; }
+
+  /* 14. 表の罫線を1本にまとめる */
+  :where(table) { border-collapse: collapse; }
+
+  /* 15. 「動きを減らす」設定の人にはアニメーションをほぼ止める */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
